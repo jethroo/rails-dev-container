@@ -1,0 +1,21 @@
+{
+  "name": "Claude Isolated Work Environment",
+  "image": "claude-isolated-env:local",
+  "remoteUser": "node",
+  "runArgs": [
+    "--name=claude-dev"
+  ],
+  "remoteEnv": {
+    "RBENV_ROOT": "/home/node/.rbenv",
+    "PATH": "/home/node/.rbenv/bin:/home/node/.rbenv/shims:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "zed": {
+      "settings": {
+        "features": {
+          "copilot": false
+        }
+      }
+    }
+  }
+}
