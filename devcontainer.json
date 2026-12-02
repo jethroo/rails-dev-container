@@ -3,7 +3,7 @@
   "image": "claude-isolated-env:local",
   "remoteUser": "node",
   "runArgs": [
-    "--name=claude-dev"
+    "--name=claude-${localWorkspaceFolderBasename}"
   ],
   "remoteEnv": {
     "RBENV_ROOT": "/home/node/.rbenv",
