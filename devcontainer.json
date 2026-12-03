@@ -1,10 +1,11 @@
 {
   "name": "Claude Isolated Work Environment",
-  "image": "claude-isolated-env:local",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "initializeCommand": "echo PROJECT_DIR=$(basename \"$PWD\") > .devcontainer/.env",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "remoteUser": "node",
-  "runArgs": [
-    "--name=claude-${localWorkspaceFolderBasename}"
-  ],
+  "postCreateCommand": ".devcontainer/post-create.sh",
   "remoteEnv": {
     "RBENV_ROOT": "/home/node/.rbenv",
     "PATH": "/home/node/.rbenv/bin:/home/node/.rbenv/shims:${containerEnv:PATH}"
